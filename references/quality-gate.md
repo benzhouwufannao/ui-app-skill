@@ -6,7 +6,7 @@ For design-only documents, inspect the specified journey, component states, and 
 
 | Check | Evidence to collect |
 |---|---|
-| Reference-first evidence | Before visual authoring, verify the applicable inspected-screen minimum, source links/paths, adopt/adapt decisions, and their use in the brief or generation prompt; search summaries do not qualify. Any explicit user override must be recorded |
+| Reference evidence | Record inspected source links/paths and the decisions they support; search summaries do not qualify. When references are unavailable, record the first draft's assumptions and the specific evidence gap while continuing authorized work |
 | Primary journey | Perform the sequence from entry to meaningful result; verify back/cancel destinations |
 | Enabled controls | Search changes results, save updates state, selections persist for the intended journey; no empty handlers disguised as working controls |
 | Relevant async states | Distinguish loading, empty, and failure; exercise one applicable failure and recovery, preserving input |
@@ -24,6 +24,7 @@ For design-only documents, inspect the specified journey, component states, and 
 | Accessibility | Inspect names, focus order, touch regions, contrast, non-color status cues, and reduced motion where applicable |
 | Runtime | Run existing relevant build/type checks for code changes; verify assets and primary screens load |
 | Linked state and data | Confirm filters, selection, totals, and dependent views share the stated scope; editing an entity updates related screens without stale copies |
+| Dynamic layout | Exercise the relevant long-text, zero/missing/large-value or filter states from layout-decisions.md; inspect whether changing content intrudes into another region |
 | Developer handoff, when requested | Verify entry point, real component-library usage, fixture/API boundaries, assets, and remaining host dependencies; distinguish prototype from integrated code |
 
 ## Layout and interaction evidence
@@ -47,6 +48,8 @@ For a visual review based on screenshots, distinguish observed defects from beha
 ## Visual improvement evidence
 
 For an optimization, compare the original and final screen at the same CSS viewport width, including both the first viewport and the affected detailed region. Record the visible problem addressed, the observed change, and any tradeoff (e.g. less scrolling versus hidden detail). Inspect readable type, alignment, grouping, and visual weight independently of DOM overflow checks. The result should preserve the agreed identity and improve the named problem; changing colors, adding icons, or merging cards alone does not establish improvement.
+
+When the brief asks for a visually stronger redesign, place the original and candidate side by side with comparable content, state, and scale. Judge the named visual gain and check the original's relevant strengths in composition, spacing rhythm, and visual consistency. Compare how the whole page reads as well as how the changed section looks. Verify the mobile task separately. If the candidate improves task access but regresses an important visual strength, revise the underlying composition before presenting it as an upgrade. If the original still wins on the stated criteria, keep it as the visual baseline and report the tradeoff.
 
 Report functional verification separately from visual assessment. State when the change is a design judgment awaiting user evaluation rather than declaring it aesthetically superior. When a major visual problem remains, fix that region and repeat affected checks; a passing interaction test does not close it.
 
@@ -74,5 +77,7 @@ Use a compact table or equivalent structured record for the applicable checks:
 - **Not applicable:** the feature or layout is outside this artifact's scope; explain briefly instead of implementing it just for the checklist.
 
 Measure interactive element bounds to establish touch-target dimensions. Use screenshots for clipping, hierarchy, and visual overlap; a screenshot alone cannot prove an invisible hit region's size or successful persistence. A no-overflow measurement does not establish no-clipping. Identify the final screenshot and measured clearance for fixed navigation at scroll end.
+
+For standalone HTML, `check-mobile.cjs` can check named bottom-navigation and dialog structures using the selector options in [mobile-html-layout.md](mobile-html-layout.md#automated-checks). Unrequested checks are reported as `not-requested`, not passed. Candidate clipping and small-text findings require visual review; source code or script execution alone does not establish aesthetic quality.
 
 Keep the record proportional to the work: a small edit can have a few inline entries, while a larger prototype may retain a verification file beside its artifact. Do not mark hypothetical examples or unexecuted checks as passed. Update stale evidence after changes that affect its conclusion.

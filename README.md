@@ -114,7 +114,19 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output
 # 使用本机 Chrome：追加 --channel chrome
 ```
 
-默认检查 320 / 375 / 390px，在最窄尺寸额外检查 130% 文字，输出顶部、整页、底部截图和 JSON。发现页面溢出或运行错误退出码为 1，执行失败为 2。小字、触控区域和截断候选需要结合上下文判断；脚本不验证审美、业务正确性或完整交互。
+默认检查 320 / 375 / 390px，在最窄尺寸额外检查 130% 文字，输出顶部、整页、底部截图和 JSON。可用 `--height` 指定测试高度。
+
+有底部导航或弹窗时，可显式指定结构，选择器各匹配一个元素：
+
+```bash
+node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
+  --bottom-nav '#bottom-nav' --last-content '#last-record' \
+  --dialog-trigger '#open-details' --dialog '#details-dialog' --channel chrome
+```
+
+脚本会检查末项与底部导航的间距，以及弹窗边界、控件可到达性、Escape 关闭与焦点返回。未请求的检查标为 `not-requested`，不计作通过。发现溢出、运行错误或请求的检查失败时退出码为 1；执行失败为 2。小字、触控区域和截断候选仍需要结合上下文判断；脚本不验证审美、业务正确性或完整交互。详细参数见[手机 HTML 检查](references/mobile-html-layout.md#automated-checks)。
+
+检查工具自身的回归测试：`node --test scripts/tests/check-mobile.test.cjs`，需要已有 Playwright 与 Chrome；它验证已知错误能否被发现，不是设计效果评估。
 
 [三类可复现验证题](examples/evaluation-briefs.md)用于检查消费类页面、表单恢复和数据比较。目前提供的是评估方法，尚未发布跨 Skill 效果结论。
 
@@ -128,6 +140,7 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output
 
 - [SKILL.md](SKILL.md)：入口、任务路由与设计流程
 - [视觉决策](references/visual-craft.md) · [参考研究](references/reference-research.md)
+- [布局选择与动态内容](references/layout-decisions.md)：按阅读任务选结构，按需查询设计知识，检查长文字和数据变化
 - [手机 HTML 检查](references/mobile-html-layout.md) · [移动报表](references/mobile-reports.md)
 - [交互与状态](references/interaction-model.md) · [工程交接](references/implementation-handoff.md)
 - [质量验收](references/quality-gate.md) · [案例学习边界](references/case-learning.md)

@@ -2,6 +2,7 @@
 
 Read after [design-editor-delivery.md](design-editor-delivery.md) when Figma is the selected output.
 
+- Before calling Figma MCP tools, load any required host prerequisite skill for the operation (e.g., `figma-use`, `figma-generate-design`, `figma-design-to-code`, or `figma-swiftui`).
 - Inspect the target file, page, variables, published libraries, and existing components before introducing new foundations.
 - Use Auto Layout for structured content and set resizing behavior deliberately: hug for content-sized controls, fill for expanding regions, and fixed only when the product or asset requires it.
 - Map semantic roles to Figma Variables or Styles. Reuse existing variables and libraries before creating local duplicates.

@@ -17,6 +17,20 @@ Distinguish these outputs:
 
 If the user requests implementation, complete it within scope instead of ending at a checklist of developer work. If they only request handoff, provide the inspectable source and concrete contracts without silently creating a new app.
 
+## Platform capability contract
+
+For a constrained editor or reporting platform, resolve the affected parts before promising that the preview can be implemented:
+
+| Part | Record only what matters to this task |
+|---|---|
+| Layout | Target dimensions, responsive or fixed canvas, independent regions and scroll ownership |
+| Element | Existing/native component, supported property, custom dependency, or explicit fallback |
+| Data | Metric/unit, filter scope, aggregation and semantic order; distinguish missing from zero |
+| Assets | Static background versus independently movable/editable decoration, labels and dynamic data |
+| Evidence | Observed in the target runtime, checked against official documentation, or still unverified |
+
+Use current official platform documentation for uncertain or version-sensitive features. If the platform is outside this skill's mobile scope, use the appropriate platform workflow while retaining these constraints; do not expand the task into an App or install another service automatically. An HTML preview is evidence of that preview only. Keep platform-specific recipes and project coordinates with the project, not as universal mobile defaults.
+
 ## Translate source, not just appearance
 
 Inspect both prototype code and the rendered behavior when available. Map repeated elements to existing components; inspect their actual APIs before use. Preserve the product's interaction meaning while using the destination platform's controls.

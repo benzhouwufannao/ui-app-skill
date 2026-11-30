@@ -23,6 +23,14 @@ For mobile performance, finance, or operational screens:
 
 Completion: the initial viewport has a clear task and priority; required detail is reachable; comparable values align; long labels and enlarged text remain readable. For screenshot-only work, inspect the visible structure and state the interaction limits.
 
+## Use the original as a visual baseline
+
+For an existing design the user wants to improve, inspect the original at the target phone width before constructing the new screen. Identify what makes it work visually and where it falls short. Tag specific relationships that need to carry through, such as how background color supports surfaces, the spacing rhythm between sections, or how two card treatments make a comparison recognizable. State the named visual problem the redesign should improve and how it will be visible.
+
+For a substantial redesign or a rejected composition, sketch a baseline-led revision and a genuinely different arrangement of the same content. Compare their focal point, section rhythm, and how they support the primary task. Render the strongest representative screen first. If the comparison reveals a compositional regression, revise the grouping or select the stronger arrangement before expanding. Use the explicitly requested direction when the user has chosen one.
+
+For example, a boutique report may already have a distinctive cool-to-warm canvas and a coherent icon family. If the performance area looks like several unrelated modules, simplify its internal hierarchy while keeping the visual relationship between the canvas, surfaces, and customer cohorts. A compact table makes comparison faster only when that gain warrants the change in visual density and rhythm.
+
 ## Give the product one deliberate visual voice
 
 Translate the audience, use scene, brand, and content into choices rather than an aesthetic adjective. Establish a palette strategy, typographic hierarchy, and one memorable element; let the rest support operation. Identity can come from restrained typography, a characteristic navigation surface, imagery, or a meaningful layout detail. It need not mean a large hero, a dark theme, luxury styling, or a new font download.

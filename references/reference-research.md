@@ -73,7 +73,7 @@ The result should combine lessons from multiple references and the product brief
 
 In the final delivery, name the consulted sources and explain the few design decisions they materially influenced. Do not claim that a reference was used if it was not actually inspected. Distinguish observed evidence from design inference.
 
-If browsing is unavailable, inspect user-provided visual references or relevant existing project screens. Platform conventions alone do not satisfy the mandatory reference-first gate in SKILL.md §2. If no valid visual evidence is available after feasible alternatives, report the exact gap and complete independent brief/structure work; do not begin visual authoring unless the user explicitly requests skipping research.
+If browsing is unavailable, inspect supplied references or existing project screens. If none is accessible, proceed with the authorized first draft using the brief, known content, and established conventions. Record the key visual assumptions and identify which decisions lack inspected evidence; this is not reference-validated work. Do not require the user to approve skipping research. Ask only when the missing reference determines an essential fact that cannot be reasonably inferred, and continue work independent of that answer.
 
 ## Evidence quality
 

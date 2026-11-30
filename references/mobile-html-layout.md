@@ -53,3 +53,30 @@ For fixed navigation, capture the initial viewport and a separate scrolled-to-bo
 6. Rerun affected configurations, save final screenshots, and record measured results. Report text clipping, overlap, and horizontal overflow separately; one passing metric does not prove the others.
 
 If browser execution is unavailable, deliver the artifact with the exact unverified checks. Do not convert inferred layout behavior into a claimed pass.
+
+## Automated checks
+
+Check that `node` and `playwright` are available in the caller's environment before running. Invoke via the absolute script path inside this skill's directory (do not rely on the current working directory):
+
+```bash
+node <skill-dir>/scripts/check-mobile.cjs /path/to/page.html --out /path/to/evidence --channel chrome
+```
+
+If `node` or `playwright` is unavailable, do not install dependencies automatically; instead perform the viewport, 130% text-scale, and interaction checks using the host's available browser / DevTools tools (e.g., Chrome DevTools MCP) and record in the verification summary that the Playwright script was not run.
+
+The default widths are 320, 375 and 390; the narrowest also runs with actual text sizes enlarged to 130%. `--height 812` sets the test viewport height. Screenshots and `report.json` include measurements, clipping candidates, `smallTargets` (with `inlineLink: true` flagging inline prose links), and runtime errors.
+
+Opt into structural checks only when those features exist, using selectors that each match exactly one element:
+
+```bash
+node <skill-dir>/scripts/check-mobile.cjs /path/to/page.html --out /path/to/evidence \
+  --bottom-nav '#bottom-nav' --last-content '#last-record' \
+  --dialog-trigger '#open-details' --dialog '#details-dialog' --channel chrome
+```
+
+- `--bottom-nav` and `--last-content` are a pair: inspect bottom alignment (`position: fixed` or bottom-aligned `position: sticky`) and at least 16px clearance for the last meaningful content at maximum scroll. Select the actual last record/control, not trailing whitespace. The script does not infer the business-critical element.
+- `--dialog-trigger` and `--dialog` are a pair: click the real trigger, inspect viewport fit, scroll to enabled controls and check whether their centers are reachable, then exercise Escape and focus return. Open/scrolled screenshots are evidence; this does not validate saving or every keyboard path.
+- Without those options, the corresponding checks remain `not-requested`. Supplying a missing or ambiguous selector is a failed check, not a pass.
+- Exit 1 means measured overflow, a runtime error or a failed requested check; exit 2 means execution/configuration failure. Exit 0 covers only the requested mechanical checks. Small text, touch-target and clipping candidates still require review.
+
+The helper's own browser regression tests run with `node --test scripts/tests/check-mobile.test.cjs` in an environment with Playwright and Chrome (`UI_APP_BROWSER_CHANNEL` selects another installed channel). They verify detection and reporting, not generated design quality. For skill-outcome comparisons, use [evaluation-briefs.md](../examples/evaluation-briefs.md).

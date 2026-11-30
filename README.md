@@ -2,7 +2,7 @@
 
 **让 AI 按产品任务设计手机界面，而不只是拼组件、缩小桌面页面。**
 
-A mobile UI design skill for Codex and compatible agents: turn briefs, screenshots, and existing products into editable designs or working prototypes, with reference-aware decisions and actual-size checks.
+A mobile UI design skill for Antigravity, Codex, Claude Code, Cursor, and compatible agents: turn briefs, screenshots, and existing products into editable designs or working prototypes, with reference-aware decisions and actual-size checks.
 
 适用于 **新 App 设计 · 已有界面优化 · PC 报表转移动端 · 原型交接 · UI 评审**。
 
@@ -16,9 +16,13 @@ A mobile UI design skill for Codex and compatible agents: turn briefs, screensho
 npx skills add benzhouwufannao/ui-app-skill
 ```
 
-也可在 Codex 个人 Skills 目录中安装：
+也可直接克隆到对应 Agent 的全局 Skills 目录（支持 Antigravity、Codex、Claude Code 等）：
 
 ```bash
+# Antigravity
+git clone https://github.com/benzhouwufannao/ui-app-skill.git ~/.gemini/config/skills/ui-app-skill
+
+# Codex
 git clone https://github.com/benzhouwufannao/ui-app-skill.git ~/.codex/skills/ui-app-skill
 ```
 
@@ -124,7 +128,7 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
   --dialog-trigger '#open-details' --dialog '#details-dialog' --channel chrome
 ```
 
-脚本会检查末项与底部导航的间距，以及弹窗边界、控件可到达性、Escape 关闭与焦点返回。未请求的检查标为 `not-requested`，不计作通过。发现溢出、运行错误或请求的检查失败时退出码为 1；执行失败为 2。小字、触控区域和截断候选仍需要结合上下文判断；脚本不验证审美、业务正确性或完整交互。详细参数见[手机 HTML 检查](references/mobile-html-layout.md#automated-checks)。
+脚本会检查末项与底部导航（兼容 `position: fixed` 与贴底 `position: sticky`）的间距，以及弹窗边界、控件可到达性、Escape 关闭与焦点返回；`smallTargets` 会通过 `inlineLink` 区分正文行内链接与过小交互控件。未请求的检查标为 `not-requested`，不计作通过。发现溢出、运行错误或请求的检查失败时退出码为 1；执行失败为 2。若环境未安装 `node` 或 Playwright，将自动降级为宿主浏览器 / DevTools 检查并在交付说明中标注脚本未运行。小字、触控区域和截断候选仍需要结合上下文判断；脚本不验证审美、业务正确性或完整交互。详细参数见[手机 HTML 检查](references/mobile-html-layout.md#automated-checks)。
 
 检查工具自身的回归测试：`node --test scripts/tests/check-mobile.test.cjs`，需要已有 Playwright 与 Chrome；它验证已知错误能否被发现，不是设计效果评估。
 
@@ -138,9 +142,10 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
 
 ## 文档导航
 
-- [SKILL.md](SKILL.md)：入口、任务路由与设计流程
+- [SKILL.md](SKILL.md)：入口、硬红线、任务路由与跨 Skill / 品牌资产包分工
 - [视觉决策](references/visual-craft.md) · [参考研究](references/reference-research.md)
 - [布局选择与动态内容](references/layout-decisions.md)：按阅读任务选结构，按需查询设计知识，检查长文字和数据变化
+- [设计稿交付（Figma / Penpot）](references/design-editor-delivery.md) · [原生平台规范（iOS / Android）](references/native-platforms.md)
 - [手机 HTML 检查](references/mobile-html-layout.md) · [移动报表](references/mobile-reports.md)
 - [交互与状态](references/interaction-model.md) · [工程交接](references/implementation-handoff.md)
 - [质量验收](references/quality-gate.md) · [案例学习边界](references/case-learning.md)

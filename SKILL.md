@@ -46,13 +46,14 @@ Start with the deliverable the user can review. A request to “先生成 HTML �
 
 Read only the references for the chosen route:
 
-- Editable document: [design-editor-delivery.md](references/design-editor-delivery.md), then [figma-delivery.md](references/figma-delivery.md) or [penpot-delivery.md](references/penpot-delivery.md).
+- Editable document (Figma / Penpot / etc.): [design-editor-delivery.md](references/design-editor-delivery.md).
 - Standalone mobile HTML: [mobile-html-layout.md](references/mobile-html-layout.md). Inline previews use the host's embedding/layout rules instead; preserve the mobile usability checks that fit that surface.
-- Native behavior: [platform-checklist.md](references/platform-checklist.md), then the applicable platform guide.
+- Native behavior (iOS / Android): [native-platforms.md](references/native-platforms.md).
 - Engineering output or requested developer handoff: [implementation-handoff.md](references/implementation-handoff.md).
 
 ## Coordination with other skills and tools
 
+- **Brand / project asset packs (Style Lock)**: if the workspace or user context provides a `DESIGN.md`, `tokens.json`, or `taste-bank` / lessons file for the target product or brand, read it before making visual decisions and treat its palette, typography, geometry, and prohibitions as the authoritative Style Lock.
 - **`ui-ux-pro-max`** (when installed): use it first for unresolved design-system decisions (styles, palettes, font pairings, chart types); `ui-app-skill` owns mobile content structure, task flows, delivery, and verification. Keep existing brand/accepted designs intact; for local edits query only the affected gap. Run its search script from its actual install directory, generate a full design system only when a new project lacks direction, and verify product/medium fit before adopting results.
 - **Sibling design skills** (when installed): hand off desktop-only SaaS/admin dashboards to `interface-design`, static posters/artwork to `canvas-design`, and layer `web-design-guidelines` when a web UI/accessibility code audit is requested alongside mobile work.
 - **Tool & optional skills**: before calling Figma MCP tools, load the matching prerequisite skill (e.g., `figma-use`, `figma-generate-design`, `figma-design-to-code`, `figma-swiftui`). Use optional visual/asset skills (such as `visual-reference-craft` or an Eagle skill) only if installed in the current environment; if absent, proceed with independent work without blocking and note any material gap.
